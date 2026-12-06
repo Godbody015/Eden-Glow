@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Product | Eden Glow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"></head><body><div class="wrap">
+<header><a class="brand" href="index.html">Eden glow</a><nav aria-label="Main"><a href="index.html" class="">Home</a><a href="products.html" class="on">Products</a><a href="cart.html" class="">Cart<span class="count">0</span></a></nav></header>
+<main id="m"></main>
+<script src="assets/js/products.js"></script><script src="assets/js/cart.js"></script><script>
+const p=PRODUCTS.find(x=>x.id===new URLSearchParams(location.search).get("id"));const m=document.getElementById("m");
+if(!p){m.innerHTML='<section style="border:0"><h2>Product not found</h2><p><a href="products.html">Back to all products</a></p></section>'}else{document.title=p.name+" | Eden Glow";
+m.innerHTML=`<a class="crumb" href="products.html">‹ All products</a><div class="detail"><div class="ph"><img src="${p.img}" alt="${p.name}"></div><div><h1>${p.name}</h1><p class="price">${p.size} · Price on request</p><p>${p.desc}</p><ul>${p.details.map(d=>"<li>"+d+"</li>").join("")}</ul><div class="btns"><button class="btn main" id="add">Add to order</button><a class="btn" href="https://wa.me/${PHONE}?text=${encodeURIComponent("Hi, I would like to ask about the Eden glow "+p.name)}">Ask on WhatsApp</a></div><p id="ok" role="status" style="color:var(--muted)"></p></div></div>`;
+document.getElementById("add").onclick=()=>{addToCart(p.id);document.getElementById("ok").innerHTML='Added. <a href="cart.html">View your order</a>'}}
+</script>
+<footer>Eden glow organic skincare</footer></div></body></html>

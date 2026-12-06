@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Your order | Eden Glow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"></head><body><div class="wrap">
+<header><a class="brand" href="index.html">Eden glow</a><nav aria-label="Main"><a href="index.html" class="">Home</a><a href="products.html" class="">Products</a><a href="cart.html" class="on">Cart<span class="count">0</span></a></nav></header>
+<main><section style="border:0;padding-top:20px"><h1 style="font-size:clamp(40px,6vw,64px)">Your order</h1><div id="list"></div><div id="send"></div></section></main>
+<script src="assets/js/products.js"></script><script src="assets/js/cart.js"></script><script>
+function draw(){const c=getCart(),ids=Object.keys(c).filter(i=>PRODUCTS.some(p=>p.id===i));const l=document.getElementById("list"),s=document.getElementById("send");
+if(!ids.length){l.innerHTML='<p class="lead">Your order is empty.</p><a class="btn main" href="products.html">Browse products</a>';s.innerHTML="";return}
+l.innerHTML=ids.map(i=>{const p=PRODUCTS.find(x=>x.id===i);return `<div class="row"><img src="${p.img}" alt=""><div><h3>${p.name}</h3><span class="price">${p.size}</span> <button class="link" data-rm="${i}">Remove</button></div><div class="qty"><button data-m="${i}" aria-label="Less">−</button><span>${c[i]}</span><button data-p="${i}" aria-label="More">+</button></div></div>`}).join("");
+const msg="Hi Eden glow, I would like to order:\n"+ids.map(i=>"- "+c[i]+" x "+PRODUCTS.find(x=>x.id===i).name).join("\n")+"\nPlease send prices and delivery details.";
+s.innerHTML=`<div class="btns" style="margin-top:28px"><a class="btn main" href="https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}">Send order on WhatsApp</a></div>`;
+l.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{setQty(b.dataset.m,c[b.dataset.m]-1);draw()});
+l.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{setQty(b.dataset.p,c[b.dataset.p]+1);draw()});
+l.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{setQty(b.dataset.rm,0);draw()})}
+draw()</script>
+<footer>Eden glow organic skincare</footer></div></body></html>
