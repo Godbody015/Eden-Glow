@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Products | Eden Glow</title>
+<meta name="description" content="Eden glow organic skincare. Browse the range and order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html">Eden glow</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="products.html" class="on">Products</a><a href="cart.html">Cart<span class="count">0</span></a></nav>
+</header>
+<main>
+<section style="border:0;padding-top:20px">
+<h1 style="font-size:clamp(40px,6vw,64px)">All products</h1>
+<p class="lead">Prices on request. Open a product to add it to your order.</p>
+<div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+<div class="grid" id="all"></div>
+</section>
+</main>
+<footer>Eden glow organic skincare · <a href="https://wa.me/27790857139">WhatsApp 079 085 7139</a></footer>
+</div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+const want=new URLSearchParams(location.search).get("cat");let cur=CATEGORIES.some(c=>c.id===want)?want:"all";
+const f=document.getElementById("filters"),g=document.getElementById("all");
+function show(){f.innerHTML=[{id:"all",name:"All"}].concat(CATEGORIES).map(c=>`<button data-c="${c.id}" aria-pressed="${c.id===cur}">${c.name}</button>`).join("");
+g.innerHTML=PRODUCTS.filter(p=>cur==="all"||p.cat===cur).map(cardHTML).join("");
+f.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.c;show()})}
+show();
+</script>
+</body>
+</html>

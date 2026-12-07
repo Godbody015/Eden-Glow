@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eden Glow | Organic Skincare</title>
+<meta name="description" content="Eden glow organic skincare. Browse the range and order on WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html">Eden glow</a>
+<nav aria-label="Main"><a href="index.html" class="on">Home</a><a href="products.html">Products</a><a href="cart.html">Cart<span class="count">0</span></a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<h1>Your beauty starts with Eden glow</h1>
+<p>Organic skincare for everyday use, from serum and sun care to body lotion and herbal oils. Pick your products and order on WhatsApp.</p>
+<div class="btns"><a class="btn main" href="products.html">Shop the range</a><a class="btn" href="#contact">Contact us</a></div>
+</div>
+<div class="arch"><img src="images/eden-glow-range.jpg" alt="The Eden glow range: glow serum, body lotion, sunscreen, face cream and turmeric soap"></div>
+</div>
+<section>
+<h2>Shop by category</h2>
+<p class="lead">Find what you need, then open any product for details.</p>
+<div class="cats" id="cats"></div>
+</section>
+<section>
+<h2>Popular products</h2>
+<p class="lead">Each product has its own page.</p>
+<div class="grid" id="pop"></div>
+</section>
+<section>
+<div class="feature">
+<div class="ph"><img src="images/products/glow-serum.jpg" alt="Eden glow Glow Serum, 30ml dropper bottle"></div>
+<div>
+<h2>Glow Serum</h2>
+<p>A light 30ml serum in a dropper bottle, made for your face. Use it after cleansing and follow with your face cream.</p>
+<div class="btns"><a class="btn main" href="product.html?id=glow-serum">View the serum</a></div>
+</div>
+</div>
+</section>
+<section id="contact" style="border:0">
+<div class="contact">
+<h2>Order Eden glow</h2>
+<p>Message us with the products you want and we will reply with prices and delivery.</p>
+<div class="btns" style="justify-content:center"><a class="btn main" href="https://wa.me/27790857139">WhatsApp 079 085 7139</a><a class="btn" href="tel:0659213135">Call 065 921 3135</a></div>
+</div>
+</section>
+</main>
+<footer>Eden glow organic skincare · <a href="https://wa.me/27790857139">WhatsApp 079 085 7139</a></footer>
+</div>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.getElementById("cats").innerHTML=CATEGORIES.map(c=>`<a class="cat" href="products.html?cat=${c.id}"><img src="${c.img}" alt=""><div><h3>${c.name}</h3><p>${c.blurb}</p></div></a>`).join("");
+document.getElementById("pop").innerHTML=["glow-serum","body-lotion","turmeric-soap","sunscreen-spf-50"].map(id=>PRODUCTS.find(p=>p.id===id)).map(cardHTML).join("");
+</script>
+</body>
+</html>
